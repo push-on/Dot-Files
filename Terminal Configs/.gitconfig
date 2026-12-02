@@ -1,22 +1,27 @@
-# .gitconfig
+# .gitconfig  ->  copy to %USERPROFILE%\.gitconfig
 [user]
 	name = mhimranhossain
 	email = mh.imranhossain@outlook.com
-[code]
-	editor = code --wait
-	autocrlf = true
-[diff]
-  tool = vscode
-[difftool "vscode"]
-  cmd = code --wait --diff $LOCAL $REMOTE
-[merge]
-  tool = vscode
-[mergetool "vscode"]
-  cmd = code --wait $MERGED
-[safe]
-    directory = *
 [core]
+	editor = codium --wait
 	autocrlf = true
 	safecrlf = false
+[diff]
+	tool = vscodium
+[difftool "vscodium"]
+	cmd = codium --wait --diff $LOCAL $REMOTE
+[merge]
+	tool = vscodium
+[mergetool "vscodium"]
+	cmd = codium --wait $MERGED
+[safe]
+	directory = *
 [push]
 	autoSetupRemote = true
+# GitHub sign-in goes through the GitHub CLI. After `gh auth login`, run `gh auth setup-git`.
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential

@@ -1,8 +1,14 @@
-Invoke-Expression (&starship init powershell)
+$supportsVirtualTerminal = $env:TERM -ne 'dumb' -and -not [Console]::IsOutputRedirected
+
+if ($supportsVirtualTerminal -and (Get-Command starship -ErrorAction SilentlyContinue)) {
+  Invoke-Expression (&starship init powershell)
+}
 
 Set-PSReadLineOption -HistoryNoDuplicates:$True
-Set-PSReadLineOption -PredictionSource History
-Set-PSReadLineOption -PredictionViewStyle list
+if ($supportsVirtualTerminal) {
+  Set-PSReadLineOption -PredictionSource History
+  Set-PSReadLineOption -PredictionViewStyle list
+}
 
 Set-PSReadLineOption -Colors @{
   Default            = '#98C379'
@@ -39,7 +45,10 @@ function addCommitPush {
 Set-Alias add_commit_push addCommitPush
 Set-Alias add_commit addCommit
 Set-Alias la showList
-Set-Alias -name pn -value bun
-Set-Alias -name npm -value bun
-Set-Alias -name npx -value bunx
 Set-Alias -name cc -value Clear-Cache
+Set-Alias -name code -value codium
+
+#f45873b3-b655-43a6-b217-97c00aa0db58 PowerToys CommandNotFound module
+
+Import-Module -Name Microsoft.WinGet.CommandNotFound
+#f45873b3-b655-43a6-b217-97c00aa0db58
