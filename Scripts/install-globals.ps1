@@ -2,10 +2,7 @@
 # in a new PowerShell window so node, bun, py and dotnet are on PATH.
 
 # npm (global)
-npm install -g @remotion/cli hyperframes agent-desktop adobe-premiere-pro-mcp @microsoft/inshellisense @juliusbrussee/caveman-code
-
-# bun (global)
-bun add -g vercel @opencode/cli
+npm install -g @remotion/cli hyperframes agent-desktop adobe-premiere-pro-mcp @microsoft/inshellisense vercel
 
 # Python 3.14 (Python Install Manager; don't also install the old "Python Launcher") + packages
 py install 3.14
